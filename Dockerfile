@@ -2,10 +2,13 @@
 FROM nginx:stable-alpine
 
 # Copia os arquivos do projeto para o diretório do Nginx
+# 30/11/2026: config própria com headers de segurança
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY . /usr/share/nginx/html
 
 # Remove do diretório público arquivos de build (não devem ser servidos)
 RUN rm -f /usr/share/nginx/html/Dockerfile \
+          /usr/share/nginx/html/nginx.conf \
           /usr/share/nginx/html/package.json \
           /usr/share/nginx/html/package-lock.json
 
